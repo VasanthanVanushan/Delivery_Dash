@@ -4,6 +4,7 @@ using UnityEngine;
 public class CarDelivery : MonoBehaviour
 {
     private bool hasFood = false;
+    public DeliveryMapManager mapManager;
 
     public void PickupFood()
     {
@@ -24,6 +25,8 @@ public class CarDelivery : MonoBehaviour
         if (hasFood)
         {
             Debug.Log("Delivery Successful!");
+
+            mapManager.OnDeliveryCompleted();
 
             hasFood = false;
         }

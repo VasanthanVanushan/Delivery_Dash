@@ -4,6 +4,7 @@ using UnityEngine;
 public class PickupItem : MonoBehaviour
 {
     private bool isPickedUp = false;
+    public DeliveryMapManager mapManager;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -18,6 +19,8 @@ public class PickupItem : MonoBehaviour
             car.PickupFood();
 
             Debug.Log("Food Picked Up Successfully!");
+
+            mapManager.OnFoodPickedUp();
 
             Destroy(gameObject);
         }
