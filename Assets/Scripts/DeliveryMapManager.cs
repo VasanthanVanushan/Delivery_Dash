@@ -3,42 +3,49 @@ using UnityEngine;
 
 public class DeliveryMapManager : MonoBehaviour
 {
-    [Header("World Markers")]
-    public GameObject foodMarker;
-    public GameObject deliveryMarker;
+    [Header("GPS Indicators")]
+    public MinimapIndicator foodIndicator;
+    public MinimapIndicator deliveryIndicator;
 
-    [Header("Edge Indicators")]
-    public GameObject foodEdgeIndicator;
-    public GameObject deliveryEdgeIndicator;
+    [Header("Targets")]
+    public Transform foodLocation;
+    public Transform deliveryLocation;
 
     void Start()
     {
-        // Initially show only food location
-        foodMarker.SetActive(true);
-        deliveryMarker.SetActive(false);
+        // Initially show only food GPS
+        foodIndicator.target = foodLocation;
+        foodIndicator.marker.gameObject.SetActive(true);
 
-        foodEdgeIndicator.SetActive(true);
-        deliveryEdgeIndicator.SetActive(false);
+        // Hide delivery GPS
+        deliveryIndicator.marker.gameObject.SetActive(false);
     }
 
-    // Call this when player collects food
+    public void ShowFoodLocation()
+    {
+        foodIndicator.target = foodLocation;
+        foodIndicator.marker.gameObject.SetActive(true);
+
+        deliveryIndicator.marker.gameObject.SetActive(false);
+    }
+
     public void OnFoodPickedUp()
     {
-        foodMarker.SetActive(false);
-        foodEdgeIndicator.SetActive(false);
+        // Hide food GPS
+        foodIndicator.marker.gameObject.SetActive(false);
 
-        deliveryMarker.SetActive(true);
-        deliveryEdgeIndicator.SetActive(true);
+        // Activate delivery GPS
+        deliveryIndicator.target = deliveryLocation;
+        deliveryIndicator.marker.gameObject.SetActive(true);
 
-        Debug.Log("Minimap: Showing delivery destination");
+        Debug.Log("GPS: Showing delivery destination");
     }
 
-    // Call this when player completes delivery
     public void OnDeliveryCompleted()
     {
-        deliveryMarker.SetActive(false);
-        deliveryEdgeIndicator.SetActive(false);
+        // Hide delivery GPS
+        deliveryIndicator.marker.gameObject.SetActive(false);
 
-        Debug.Log("Minimap: Delivery completed");
+        Debug.Log("GPS: Delivery completed");
     }
 }

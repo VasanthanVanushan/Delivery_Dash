@@ -18,6 +18,9 @@ public class DeliveryPoint : MonoBehaviour
             deliveredCars.Add(car);
 
             car.DeliverFood();
+
+            Destroy(gameObject);
+
         }
     }
 
