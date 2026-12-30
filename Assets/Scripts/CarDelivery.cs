@@ -4,14 +4,18 @@ using UnityEngine;
 public class CarDelivery : MonoBehaviour
 {
     private bool hasFood = false;
+
     public DeliveryMapManager mapManager;
+
+    [Header("Car Buff Effect")]
+    public GameObject buff;
 
     public void PickupFood()
     {
         if (!hasFood)
         {
             hasFood = true;
-
+            buff.SetActive(true);
             Debug.Log("Food Picked Up Successfully!");
         }
         else
@@ -20,7 +24,7 @@ public class CarDelivery : MonoBehaviour
         }
     }
 
-    public void DeliverFood()
+    public void DeliverFood(GameObject deliveryPoint)
     {
         if (hasFood)
         {
@@ -29,6 +33,12 @@ public class CarDelivery : MonoBehaviour
             mapManager.OnDeliveryCompleted();
 
             hasFood = false;
+
+            // Deactivate Buff effect
+            buff.SetActive(false);
+
+            // Destroy the delivery location
+            Destroy(deliveryPoint);
         }
         else
         {

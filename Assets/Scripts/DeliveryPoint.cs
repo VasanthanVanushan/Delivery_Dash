@@ -12,15 +12,11 @@ public class DeliveryPoint : MonoBehaviour
 
         if (car != null)
         {
-            // Prevent multiple triggers from the same car
             if (deliveredCars.Contains(car)) return;
 
             deliveredCars.Add(car);
 
-            car.DeliverFood();
-
-            Destroy(gameObject);
-
+            car.DeliverFood(gameObject);
         }
     }
 
